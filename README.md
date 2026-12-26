@@ -119,6 +119,12 @@ The app opens in English (`APP_LOCALE=en`). The header FR/EN toggle writes a
 dictionary swaps the static copy. A few custom validation messages are still
 French and are slated for full server-side translation.
 
+## FYP2 report
+
+- [Final report (DOCX)](docs/report/SkillBridge_Guinea_FYP2_Final_Report.docx)
+- [Final report (PDF preview)](docs/report/SkillBridge_Guinea_FYP2_Final_Report.pdf)
+- [Report status and remaining placeholders](docs/report/README.md)
+
 ## Presenter guide
 
 For the FYP demo, open [`public/presenter-guide.html`](public/presenter-guide.html) directly, or start the app
