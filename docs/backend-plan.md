@@ -104,7 +104,7 @@ notifications power the in-app inbox; the same events send an e-mail.
 - A review can be created only by the customer, only after completion, and only
   once per booking.
 - Ratings are aggregated on the worker profile (average + count).
-- Admin can suspend users, hide reported reviews, and view bookings.
+- Admin can suspend/reactivate users, delete reviews, and view bookings. Reporting and hiding reviews are planned enhancements.
 - No online payments. Payment happens directly between customer and worker.
 - Booking activity notifies the other party: a new request reaches the worker;
   accept, decline, completion and customer cancellation reach the relevant
@@ -116,12 +116,12 @@ notifications power the in-app inbox; the same events send an e-mail.
 ## Security baseline
 
 - Laravel's bcrypt password hashing, CSRF protection and signed sessions.
-- Form Requests for all writes; policies/gates for booking, review and admin
-  actions.
+- Form Requests for authentication, booking, review and worker-profile writes;
+  policies for booking and review actions.
 - Authorisation checks on every booking/review state transition.
-- Rate-limit login and review submission.
-- Rate-limit password-reset requests; always return the same response for known
-  and unknown e-mail addresses.
+- Rate-limit login and password-reset requests. Review-submission throttling is
+  planned; password-reset responses are identical for known and unknown e-mail
+  addresses.
 - Validate and store uploads on non-public disk; serve through controllers if
   avatars are added.
 - Admin routes under `auth` + `role:admin` middleware.
@@ -135,9 +135,8 @@ notifications power the in-app inbox; the same events send an e-mail.
 3. **Schema** — trades, worker profiles, bookings, reviews; factories + seeders
    with the six trades and demo workers from the design. *(done in scaffold)*
 4. **Blade frontend** — layout/header/footer from `design/`, English-default
-   FR/EN toggle, theme toggle. Landing page and auth screens are live; search,
-   profile and booking pages remain. Assets currently mirror
-   `design/css|js` under `public/assets`; migrate them to Vite.
+   FR/EN toggle, theme toggle. All designed screens are implemented. Assets still
+   load from `public/assets`; the Vite migration is optional.
 5. **Customer flow** — search, filters, worker profile, booking request. *(done)*
 6. **Worker dashboard** — pending/accepted/completed, accept/decline/complete. *(done)*
 7. **Reviews + admin** — review submission, moderation, user management. *(done)*
@@ -146,16 +145,17 @@ notifications power the in-app inbox; the same events send an e-mail.
    24 new feature tests. *(done)*
 9. **Profile + cancellation** — worker profile editing and availability,
    customer cancellation with worker notification, 14 new feature tests. *(done)*
-10. **Tests + local delivery** — 101 feature tests and CI green; admin worker
+10. **Tests + local delivery** — 101 automated tests and CI green; admin worker
     verification, full server-side view translation, SMS notifications and
     queued mail remain. Production deployment is out of scope for the local FYP demo.
 
-## Open decisions
+## Resolved decisions and remaining open items
 
-- Auth starter: Laravel Breeze (recommended, Blade) vs Fortify + custom views.
-- Phone-only registration / login by phone or email.
-- Exact booking time-slot representation.
-- Deployment platform: Fly.io, Railway, Forge or VPS.
-- Email/SMS notifications provider for booking status changes. E-mail is wired
-  to Laravel's mailer; an SMS channel is still open.
-- Avatar storage: local disk first, Cloudflare R2 with S3 driver in production.
+- Authentication is a custom Laravel session implementation: e-mail and phone
+  registration, login by either identifier, role middleware and policies.
+- Booking time slots are `morning`, `afternoon`, `evening` and `any`.
+- Production deployment is out of scope for the local FYP demo.
+- E-mail notifications use Laravel's mailer (the local demo uses the log
+  driver); an SMS channel remains open.
+- Avatar storage remains open; no avatar upload is implemented yet.
+- Full server-side view translation remains future work.

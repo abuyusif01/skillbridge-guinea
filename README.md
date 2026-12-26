@@ -11,7 +11,7 @@ its UI, copy and component styles are the reference for the Blade views.
 - **Laravel 12** on PHP 8.4 (inside Sail)
 - **MySQL 8.4**
 - **Laravel Sail** for Docker-based local development
-- **Vite** for frontend assets
+- **Vite** configured for a future asset migration; the current Blade layout loads `public/assets`
 - MySQL-backed sessions, cache and queues (default Laravel setup)
 - GitHub Actions for tests and code style
 
@@ -129,7 +129,7 @@ explanation of the stack and code layout, where the MySQL database lives, and tr
 
 The end user runs the app locally on Windows. Two supported paths:
 
-1. **WSL2 + Docker Desktop + Sail** — recommended, matches Linux and production.
+1. **WSL2 + Docker Desktop + Sail** — recommended, matches Linux.
 2. **Laravel Herd** — native Windows PHP, quicker start, MySQL via Docker/Herd Pro
    or SQLite for a quick preview.
 
@@ -139,8 +139,8 @@ Full step-by-step: [`docs/windows-setup.md`](docs/windows-setup.md).
 
 - Static prototype: [`design/index.html`](design/index.html)
 - Live prototype: <https://pub-90fe77748578448db8dc87ca9d9ac523.r2.dev/index.html>
-- FR/EN toggle and light/dark theme are in the prototype; production
-  localisation will move to Laravel `lang/` files.
+- FR/EN toggle and light/dark theme are in the prototype; full server-side
+  localisation remains future work.
 
 ## Backend plan
 
@@ -149,6 +149,6 @@ authentication plan, milestones and open decisions.
 
 ## Deployment
 
-Target is a Linux host with MySQL 8 and HTTPS. Windows users only need a
-browser. Deployment platform decision is still open (Fly.io / Railway / Forge /
-VPS).
+Production deployment is out of scope for this local FYP demo. A future
+deployment would need a Linux host with MySQL 8, HTTPS, an SMTP provider and a
+queue worker. Windows users only need a browser.
